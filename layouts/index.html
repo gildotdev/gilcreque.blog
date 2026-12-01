@@ -1,0 +1,15 @@
+{{ define "main" }}
+  <section class="garden-hero" aria-labelledby="garden-title">
+    <div class="garden-hero-copy">
+      <h1 id="garden-title">{{ .Site.Title }}</h1>
+      {{ with .Site.Params.about_me }}
+        <p>{{ . | plainify | htmlUnescape }}</p>
+      {{ else }}
+        <p>Small posts, observations, and updates.</p>
+      {{ end }}
+    </div>
+  </section>
+  {{ $posts := where .Site.RegularPages.ByDate.Reverse "Type" "post" }}
+  {{ $paginator := .Paginate $posts }}
+  {{ partial "garden-timeline.html" (dict "paginator" $paginator) }}
+{{ end }}

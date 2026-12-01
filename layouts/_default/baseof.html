@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="{{ .Site.Language.Lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  {{ $title := .Title | default (.Date | time.Format "Jan 2, 2006") }}
+  <title>{{ if not .IsHome }}{{ $title }} · {{ end }}{{ .Site.Title }}</title>
+  {{ $description := .Description }}
+  {{ if and (not $description) .IsPage }}{{ $description = .Summary }}{{ end }}
+  {{ if not $description }}{{ $description = .Site.Params.description | default .Site.Title }}{{ end }}
+  {{ $description = $description | plainify | htmlUnescape | truncate 180 }}
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta name="description" content="{{ $description }}">
+  <meta property="og:site_name" content="{{ .Site.Title }}">
+  <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ $title }}{{ end }}">
+  <meta property="og:type" content="{{ if and .IsPage (eq .Type "post") }}article{{ else }}website{{ end }}">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  {{ $image := "digital-garden/images/avatar.png" }}
+  {{ with .Params.photos }}{{ $image = index . 0 }}{{ end }}
+  <meta property="og:image" content="{{ $image | absURL }}">
+  <link rel="stylesheet" href="{{ "css/digital-garden.css" | relURL }}">
+  {{ partial "microblog_head.html" . }}
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ "digital-garden/images/favicon.png" | relURL }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ "digital-garden/images/avatar.png" | relURL }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  {{ partial "garden-header.html" . }}
+  <main id="main" class="site-width">
+    {{ block "main" . }}{{ end }}
+  </main>
+  <footer class="site-footer site-width">
+    <a href="{{ .Site.Home.RelPermalink }}">{{ .Site.Title }}</a>
+    <a href="{{ "feed.xml" | relURL }}">RSS</a>
+  </footer>
+  {{ partial "custom_footer.html" . }}
+  {{ range .Site.Params.plugins_js }}<script src="{{ . }}" defer></script>{{ end }}
+</body>
+</html>

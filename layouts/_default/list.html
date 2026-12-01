@@ -1,0 +1,14 @@
+{{ define "main" }}
+  <h1 class="page-title">{{ .Title }}</h1>
+  {{ with .Content }}<div class="prose list-intro">{{ . }}</div>{{ end }}
+  {{ if eq .Kind "taxonomy" }}
+    <ul class="term-list">
+      {{ range .Pages }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      {{ end }}
+    </ul>
+  {{ else }}
+    {{ $paginator := .Paginate .Pages.ByDate.Reverse }}
+    {{ partial "garden-timeline.html" (dict "paginator" $paginator) }}
+  {{ end }}
+{{ end }}

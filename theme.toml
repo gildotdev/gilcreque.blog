@@ -1,0 +1,4 @@
+name = "Gil Creque’s Digital Garden"
+description = "A Micro.blog theme based on gil.dev."
+homepage = "https://gil.dev"
+min_version = "0.117.0"

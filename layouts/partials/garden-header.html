@@ -1,0 +1,21 @@
+{{ $current := . }}
+<header class="site-header site-width">
+  <a class="site-brand" href="{{ .Site.Home.RelPermalink }}">
+    <img src="{{ "digital-garden/images/avatar.png" | relURL }}" alt="" width="44" height="44">
+    {{ .Site.Title }}
+  </a>
+  <nav class="site-nav" aria-label="Main navigation">
+    {{ range .Site.Menus.main }}
+      {{ $url := .URL }}
+      {{ with .Page }}
+        {{ with .Params.redirect }}{{ $url = . }}{{ end }}
+      {{ end }}
+      {{ $url = $url | relLangURL }}
+      <a href="{{ $url }}"{{ if or ($current.IsMenuCurrent "main" .) (eq $url $current.RelPermalink) }} aria-current="page"{{ end }}>{{ .Name }}</a>
+    {{ else }}
+      <a href="{{ .Site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>Posts</a>
+      <a href="{{ "archive/" | relURL }}">Archive</a>
+    {{ end }}
+    <a href="https://gil.dev/">Digital Garden ↗</a>
+  </nav>
+</header>

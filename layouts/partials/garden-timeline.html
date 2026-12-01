@@ -1,0 +1,22 @@
+{{ $paginator := .paginator }}
+<div class="timeline h-feed">
+  {{ range $paginator.Pages }}
+    <article class="entry h-entry">
+      <header class="entry-header">
+        {{ if .Title }}<h2 class="p-name"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>{{ end }}
+        <a class="entry-date u-url" href="{{ .RelPermalink }}"><time class="dt-published" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date | time.Format "Jan 2, 2006" }}</time></a>
+      </header>
+      <div class="prose e-content">{{ .Content }}</div>
+      {{ partial "microblog_syndication.html" . }}
+    </article>
+  {{ else }}
+    <p class="entry">No posts yet.</p>
+  {{ end }}
+</div>
+{{ if gt $paginator.TotalPages 1 }}
+  <nav class="pagination" aria-label="Post pages">
+    {{ with $paginator.Prev }}<a href="{{ .URL }}" rel="prev">← Newer posts</a>{{ end }}
+    <span>Page {{ $paginator.PageNumber }} of {{ $paginator.TotalPages }}</span>
+    {{ with $paginator.Next }}<a href="{{ .URL }}" rel="next">Older posts →</a>{{ end }}
+  </nav>
+{{ end }}
